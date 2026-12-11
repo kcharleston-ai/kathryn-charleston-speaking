@@ -71,7 +71,7 @@ footer a{color:#fff;font-weight:700}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero h1{animation:fadeup 1s both}.btn{transition:transform .2s}.btn:hover{transform:scale(1.06)}
 .card.star{animation:glow 4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 8px 30px rgba(232,121,169,.4)}}
-.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.vf{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(75,42,154,.25);background:#000}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vids p{font-size:15px;color:var(--mut);margin:10px 0 0}</style></head><body>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}.vf{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(75,42,154,.25);background:#000}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vids p{font-size:15px;color:var(--mut);margin:10px 0 0}.yt{cursor:pointer}.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}.yt:hover img{transform:scale(1.05)}.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(107,63,212,.92);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(232,121,169,.6);animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(232,121,169,0)}100%{box-shadow:0 0 0 0 rgba(232,121,169,0)}}</style></head><body>
 <button id="vbtn" aria-pressed="false">🔈 Voice off</button>
 <header class="hero"><div class="orb" style="width:260px;height:260px;background:#e879a9;left:-60px;top:20px"></div><div class="orb" style="width:300px;height:300px;background:#38bdf8;right:-80px;bottom:-60px;animation-delay:-5s"></div>
 <div class="in"><div>
@@ -138,8 +138,8 @@ footer a{color:#fff;font-weight:700}
 
   <section class="rv"><h2>Watch</h2><p class="sub">In my own words, and the moments on camera.</p>
     <div class="vids">
-      <div><div class="vf"><iframe src="https://www.youtube.com/embed/ZcQBgAYwE20" title="Beyond the Bias: Kathryn Charleston on Crossroads &amp; Callings" loading="lazy" allowfullscreen></iframe></div><p><b>Beyond the Bias</b><br>Crossroads &amp; Callings, with Chimere S. Brown: surviving bias, leading in tech and owning your career path.</p></div>
-      <div><div class="vf"><iframe src="https://www.youtube.com/embed/rny1cn-dfhw" title="Build an AI Agent with will.i.am on Agentforce" loading="lazy" allowfullscreen></iframe></div><p><b>Build an AI Agent with will.i.am on Agentforce</b><br>Dreamforce 2025.</p></div>
+      <div><div class="vf yt" data-id="ZcQBgAYwE20" data-title="Beyond the Bias" role="button" tabindex="0" aria-label="Play: Beyond the Bias"><img src="https://i.ytimg.com/vi/ZcQBgAYwE20/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div><p><b>Beyond the Bias</b><br>Crossroads &amp; Callings, with Chimere S. Brown: surviving bias, leading in tech and owning your career path. <a href="https://www.youtube.com/watch?v=ZcQBgAYwE20" target="_blank" rel="noopener">Watch on YouTube →</a></p></div>
+      <div><div class="vf yt" data-id="rny1cn-dfhw" data-title="Build an AI Agent with will.i.am on Agentforce" role="button" tabindex="0" aria-label="Play: Build an AI Agent with will.i.am on Agentforce"><img src="https://i.ytimg.com/vi/rny1cn-dfhw/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div><p><b>Build an AI Agent with will.i.am on Agentforce</b><br>Dreamforce 2025. <a href="https://www.youtube.com/watch?v=rny1cn-dfhw" target="_blank" rel="noopener">Watch on YouTube →</a></p></div>
     </div>
     
   </section>
@@ -189,4 +189,5 @@ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 var ring=el.closest(".stat");if(ring)ring.classList.add("pop")})},{threshold:.4});document.querySelectorAll("[data-n]").forEach(function(x){co.observe(x)});
 window.addEventListener("scroll",function(){var y=window.scrollY;var p=document.querySelector(".hero .photo");if(p)p.style.transform="translateY("+Math.min(y*.12,60)+"px)"},{passive:true});
 })();
+document.querySelectorAll(".yt").forEach(function(d){function go(){var id=d.dataset.id;if(location.protocol.indexOf("http")===0){d.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0" title="'+d.dataset.title+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';d.classList.remove("yt");d.style.cursor="default"}else{window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener")}}d.onclick=go;d.onkeydown=function(e){if(e.key==="Enter"||e.key===" ")go()}});
 </script></body></html>
